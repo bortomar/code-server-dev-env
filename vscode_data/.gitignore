@@ -1,0 +1,17 @@
+# Ignore everything
+*
+
+# But not these files...
+!config/.config/Code/User/settings.json
+!lsio-init/*
+
+# etc...
+
+# ...even if they are in subdirectories
+!*/
+
+# Re-include the ignore file itself
+!/.gitignore
+
+# Nested git repos (nvm is installed via git clone) - never descend into these
+config/.nvm/
