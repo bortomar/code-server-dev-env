@@ -1,0 +1,9 @@
+{
+	# debug
+	default_sni 192.168.0.20
+}
+
+https://192.168.0.20:4443 {
+	tls internal
+	reverse_proxy code-server:8443
+}
