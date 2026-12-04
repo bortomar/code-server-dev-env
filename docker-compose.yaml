@@ -78,6 +78,36 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks: [devnet,ddev_default]
+  vscode:
+    image: lscr.io/linuxserver/vscode:latest
+    container_name: vscode
+    cap_add:
+      - IPC_LOCK
+    shm_size: "1gb"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Prague
+      - DOCKER_MODS=linuxserver/mods:universal-docker|linuxserver/mods:universal-package-install
+      - DOCKER_HOST=tcp://socket-proxy:2375
+      - INSTALL_PACKAGES=php-cli|composer
+      # - PASSWORD=password #optional
+      # - HASHED_PASSWORD= #optional
+      # - SUDO_PASSWORD=password #optional
+      # - SUDO_PASSWORD_HASH= #optional
+      # - PROXY_DOMAIN=code-server.my.domain #optional
+      # - DEFAULT_WORKSPACE=/workspace #optional
+    volumes:
+      - ./vscode_data/config:/config
+      - ./vscode_data/lsio-init:/custom-cont-init.d:ro
+      - ${WORKSPACE_DIR}:${WORKSPACE_DIR}
+      - ${CBOX_DIR}:${CBOX_DIR}
+    # ports:  
+    #   - 3000:3000
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [devnet,ddev_default]    
   dbgp:
     image: mahiarirani/dbgp:latest
     restart: unless-stopped
